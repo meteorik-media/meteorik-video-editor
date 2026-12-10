@@ -19,6 +19,7 @@ No es un editor con interfaz: es un **método + herramientas + plantillas** que 
 | `catalogos/` | CSVs vacíos con las columnas correctas (música, SFX, b-roll, voces). |
 | `plantilla_proyecto/` | Estructura de carpetas de cada vídeo + plantillas de brief y plan. |
 | `overlays/` | Overlays HTML (caja Terminal y título Cinemático) que toman los colores del config. |
+| `skills-gemini/` | Skills de Gemini para indexar la biblioteca (música, b-roll, voces) y empaquetar el vídeo (títulos, miniatura, descripción, tags). Las tablas que sacan se pegan en los catálogos. Ver su README. |
 | `scripts/` | Herramientas: crear proyecto, validar catálogos, preview 540p, mezcla con ducking, render de overlays y créditos. |
 
 Lo que **no** incluye: música, b-roll, SFX ni ningún material. Cada quien usa su propia biblioteca
