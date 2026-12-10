@@ -1,0 +1,15 @@
+# Lo de cada quien: material, catálogos y proyectos
+canales/
+# Python / sistema
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+desktop.ini
+# Por si alguien mete media fuera de canales/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.mkv

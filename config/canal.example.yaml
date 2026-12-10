@@ -1,0 +1,53 @@
+# Configuración de un canal. Se copia a canales/<canal>/canal.yaml con scripts/nuevo_canal.py
+# Lo que digas en el chat manda sobre este archivo; este archivo manda sobre docs/flujo-edit.md.
+
+canal:
+  id: micanal              # igual que el nombre de la carpeta en canales/
+  nombre: "Mi Canal"
+  idioma: es
+
+paleta:                    # colores en hex; los overlays y captions los leen de aquí
+  acento: "#FF7A00"
+  primario: "#5B8CFF"
+  secundario: "#9AB6FF"
+  texto: "#F2F2F2"
+  fondo: "#101418"
+
+fuentes:                   # Google Fonts (si el render no tiene red, guárdalas en canales/<canal>/overlays/fonts)
+  terminal: "JetBrains Mono"
+  titulo: "Bebas Neue"
+  captions: "DejaVu Sans Bold"
+
+estilo:
+  formato: talking_head    # talking_head | solo_audio | gameplay
+  plano_min_s: 5
+  plano_max_s: 15
+  zooms_en_momentos_clave: true
+  intro: false
+  outro: false
+  overlay_texto: terminal
+  overlay_capitulos: cinematico
+  post_credit: false       # true = corte a negro 1 s sin música + outtake al final
+
+mezcla:
+  musica_bajo_voz_db: 20   # entre 18 y 22
+  loudness_lufs: -14
+  true_peak_dbtp: -1
+  crossfade_s: 2
+
+shorts:
+  resolucion: [1080, 1920]
+  palabras_por_caption: 3
+  captions_mayusculas: true
+  zona_segura_inferior: 0.13   # fracción de alto reservada a la interfaz de Shorts
+  musica_solo_youtube: true    # false = decidir música aparte para TikTok/IG
+
+cta:
+  quien_lo_dice: creador   # creador | personaje
+  posicion: final          # final | medio
+
+personaje:                 # opcional: borra el bloque si el canal no tiene personaje
+  activo: false
+  nombre: ""
+  carpeta: personajes/     # relativa a canales/<canal>/
+  sincronia_boca: ""       # comando o herramienta que use el canal (si hay)

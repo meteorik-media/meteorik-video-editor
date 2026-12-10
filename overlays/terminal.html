@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Overlay Terminal</title>
+<style>
+  :root { --acento:#FF7A00; --primario:#5B8CFF; --texto:#F2F2F2; --fondo:#101418; --fuente:"JetBrains Mono"; }
+  html, body { margin:0; width:1920px; height:1080px; background:transparent; overflow:hidden; }
+  #caja {
+    position:absolute; left:50%; bottom:110px; transform:translateX(-50%);
+    min-width:640px; max-width:1300px; box-sizing:border-box;
+    background:var(--fondo); border:4px solid var(--primario); border-radius:6px;
+    box-shadow:8px 8px 0 color-mix(in srgb, var(--primario) 45%, transparent);
+    font-family:var(--fuente), monospace; color:var(--texto); font-size:44px; line-height:1.35;
+    opacity:0;
+  }
+  #barra { display:flex; gap:12px; align-items:center; padding:10px 18px;
+           background:var(--primario); color:var(--fondo); font-size:24px; font-weight:700; }
+  .punto { width:14px; height:14px; border-radius:50%; background:var(--fondo); opacity:.7; }
+  #cuerpo { padding:22px 30px 26px; white-space:pre-wrap; }
+  #prompt { color:var(--acento); }
+  #cursor { display:inline-block; width:.6em; background:var(--acento); }
+</style>
+</head>
+<body>
+<div id="caja">
+  <div id="barra"><span class="punto"></span><span class="punto"></span><span class="punto"></span><span id="titulo">terminal</span></div>
+  <div id="cuerpo"><span id="prompt">&gt; </span><span id="txt"></span><span id="cursor">&nbsp;</span></div>
+</div>
+<script>
+// Parámetros por URL: ?texto=...&titulo=...&dur=4&tecleo=1.4&acento=%23FF7A00&primario=...&texto_color=...&fondo=...&fuente=...
+const q = new URLSearchParams(location.search);
+const TEXTO = q.get("texto") || "texto de ejemplo";
+const DUR = parseFloat(q.get("dur") || "4");
+const TECLEO = Math.min(parseFloat(q.get("tecleo") || "1.4"), DUR * 0.6);
+const FADE = 0.25;
+document.getElementById("titulo").textContent = q.get("titulo") || "terminal";
+const r = document.documentElement.style;
+for (const [k, v] of [["acento","--acento"],["primario","--primario"],["texto_color","--texto"],["fondo","--fondo"],["fuente","--fuente"]])
+  if (q.get(k)) r.setProperty(v, k === "fuente" ? `"${q.get(k)}"` : q.get(k));
+
+// Carga la fuente de Google Fonts (si no hay red, usa la del sistema o guárdala en local)
+{ const f = getComputedStyle(document.documentElement).getPropertyValue("--fuente").replace(/"/g, "").trim();
+  if (f && !q.has("sin_red")) { const l = document.createElement("link"); l.rel = "stylesheet";
+    l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(f)}:wght@400;700&display=block`; document.head.appendChild(l); } }
+const caja = document.getElementById("caja"), txt = document.getElementById("txt"), cur = document.getElementById("cursor");
+// Render determinista: el render llama a setT(t) para cada frame.
+window.DURACION = DUR;
+window.setT = (t) => {
+  const a = Math.min(1, t / FADE, Math.max(0, (DUR - t) / FADE));
+  caja.style.opacity = a;
+  caja.style.transform = `translateX(-50%) translateY(${(1 - a) * 20}px)`;
+  const n = Math.round(Math.min(1, Math.max(0, (t - FADE) / TECLEO)) * TEXTO.length);
+  txt.textContent = TEXTO.slice(0, n);
+  cur.style.visibility = (n < TEXTO.length || Math.floor(t * 2) % 2 === 0) ? "visible" : "hidden";
+};
+window.setT(q.has("t") ? parseFloat(q.get("t")) : DUR / 2);
+</script>
+</body>
+</html>

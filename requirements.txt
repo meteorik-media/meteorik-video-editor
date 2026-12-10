@@ -1,0 +1,3 @@
+pyyaml>=6.0
+# opcional, solo para scripts/render_overlay.py:
+# playwright>=1.40
