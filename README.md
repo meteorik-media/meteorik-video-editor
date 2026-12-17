@@ -40,13 +40,12 @@ pip install -r requirements.txt
 
 ---
 
-## Setup en Mac (rama `mac`)
+## Setup en Mac
 
-Esta rama es la misma que `main` más lo necesario para Mac: instalador, chequeo de entorno y lectura
-de CSV y nombres de archivo a prueba de las rarezas de macOS.
+El sistema funciona igual en Mac y en Windows. En Mac solo cambia la instalación:
 
 ```bash
-git clone -b mac https://github.com/meteorik-media/meteorik-video-editor
+git clone https://github.com/meteorik-media/meteorik-video-editor
 cd meteorik-video-editor
 bash setup_mac.sh              # Homebrew: python, ffmpeg, git + fuente DejaVu + entorno .venv
 bash setup_mac.sh --overlays   # lo mismo + playwright para renderizar overlays
