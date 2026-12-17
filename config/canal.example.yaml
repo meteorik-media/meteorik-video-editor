@@ -16,7 +16,7 @@ paleta:                    # colores en hex; los overlays y captions los leen de
 fuentes:                   # Google Fonts (si el render no tiene red, guárdalas en canales/<canal>/overlays/fonts)
   terminal: "JetBrains Mono"
   titulo: "Bebas Neue"
-  captions: "DejaVu Sans Bold"
+  captions: "DejaVu Sans Bold"  # en Mac la instala setup_mac.sh; si no la tienes, pon "Arial Bold"
 
 estilo:
   formato: talking_head    # talking_head | solo_audio | gameplay

@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import csv
+import io
 import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -69,8 +71,48 @@ def leer_catalogo(canal_dir: Path, tipo: str) -> list[dict]:
     f = canal_dir / "csv" / f"{canal}_{tipo}.csv"
     if not f.exists():
         return []
-    with open(f, encoding="utf-8-sig", newline="") as fh:
-        return [ {k.strip(): (v or "").strip() for k, v in fila.items() if k} for fila in csv.DictReader(fh)]
+    return leer_csv(f)
+
+
+def leer_csv(f: Path) -> list[dict]:
+    """Lee un CSV aunque venga de Excel (Windows o Mac) o de Numbers: UTF-8, Windows-1252 o Mac Roman,
+    y separado por comas o por punto y coma."""
+    datos = Path(f).read_bytes()
+    try:
+        texto = datos.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        # Excel en Windows guarda en cp1252 y Excel en Mac en Mac Roman: gana la que dé más letras del español
+        def puntos(t):
+            return sum(t.count(c) for c in "áéíóúñüÁÉÍÓÚÑÜ¿¡") - 5 * sum(t.count(c) for c in "ŽœŸ–—ˆ‡†•")
+        opciones = [datos.decode(c, errors="replace") for c in ("cp1252", "mac_roman")]
+        texto = max(opciones, key=puntos)
+    texto = unicodedata.normalize("NFC", texto)
+    primera = texto.split("\n", 1)[0]
+    sep = ";" if primera.count(";") > primera.count(",") else ","
+    lector = csv.DictReader(io.StringIO(texto, newline=""), delimiter=sep)
+    return [{k.strip(): (v or "").strip() for k, v in fila.items() if k} for fila in lector]
+
+
+def _clave(nombre: str) -> str:
+    return unicodedata.normalize("NFC", nombre).casefold()
+
+
+def buscar_archivo(base: Path, sub: str, nombre: str) -> Path | None:
+    """Busca un archivo de la biblioteca por nombre dentro de base/sub (y subcarpetas).
+    Ignora mayúsculas y la forma en que el sistema guarda los acentos (macOS los separa a veces)."""
+    if not nombre:
+        return None
+    carpeta = base / sub
+    directo = carpeta / nombre
+    if directo.exists():
+        return directo
+    if not carpeta.is_dir():
+        return None
+    objetivo = _clave(nombre)
+    for p in carpeta.rglob("*"):
+        if p.is_file() and _clave(p.name) == objetivo:
+            return p
+    return None
 
 
 def indice(canal_dir: Path, tipo: str, clave: str = "id") -> dict[str, dict]:

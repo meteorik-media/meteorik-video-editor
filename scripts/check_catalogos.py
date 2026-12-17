@@ -7,19 +7,14 @@ Sale con código 1 si hay errores (los avisos no cuentan como error).
 import argparse
 import csv
 
-from comun import RAIZ, TIPOS_CATALOGO, a_segundos, es_tolerancia, leer_catalogo, ruta_canal
+from comun import RAIZ, TIPOS_CATALOGO, a_segundos, buscar_archivo, leer_catalogo, ruta_canal
 
 CARPETA_ARCHIVO = {"musica": "musica", "musica_full": "musica", "sfx": "sfx", "broll": "broll", "voz": "personajes"}
 CLAVE = {"musica_full": "song_id"}
 
 
 def buscar(base, carpeta, archivo):
-    if not archivo:
-        return True
-    p = base / carpeta / archivo
-    if p.exists():
-        return True
-    return any(base.joinpath(carpeta).rglob(archivo))
+    return not archivo or buscar_archivo(base, carpeta, archivo) is not None
 
 
 def main():

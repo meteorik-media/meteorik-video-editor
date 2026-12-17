@@ -30,13 +30,44 @@ Lo que **no** incluye: música, b-roll, SFX ni ningún material. Cada quien usa 
 ## Requisitos
 
 - **Claude** con la app de escritorio (para que Claude trabaje sobre una carpeta de tu PC).
-- **Python 3.10+**
+- **Python 3.10+** (en Mac, mira *Setup en Mac* más abajo)
 - **ffmpeg** en el PATH (`ffmpeg -version` debe funcionar).
 - Opcional, para renderizar overlays a vídeo: `pip install playwright && playwright install chromium`
 
 ```bash
 pip install -r requirements.txt
 ```
+
+---
+
+## Setup en Mac (rama `mac`)
+
+Esta rama es la misma que `main` más lo necesario para Mac: instalador, chequeo de entorno y lectura
+de CSV y nombres de archivo a prueba de las rarezas de macOS.
+
+```bash
+git clone -b mac https://github.com/meteorik-media/meteorik-video-editor
+cd meteorik-video-editor
+bash setup_mac.sh              # Homebrew: python, ffmpeg, git + fuente DejaVu + entorno .venv
+bash setup_mac.sh --overlays   # lo mismo + playwright para renderizar overlays
+```
+
+Necesitas [Homebrew](https://brew.sh) instalado antes.
+
+Diferencias con Windows:
+- Los comandos van con `python3` en lugar de `python`.
+- Antes de usar los scripts en una terminal nueva: `source .venv/bin/activate`.
+  (Claude los llama directamente con `.venv/bin/python3 scripts/...`, ver `docs/instrucciones-proyecto.md`.)
+- Si un archivo de la biblioteca tiene acentos o mayúsculas distintas a las del CSV, los scripts lo
+  encuentran igual.
+- Los CSV exportados desde Excel para Mac o Numbers (con `;` o en Mac Roman) se leen sin convertir.
+
+Comprobar que todo está bien en cualquier momento:
+```bash
+python3 scripts/check_entorno.py
+```
+
+Después sigue con el *Setup (una vez)* de abajo desde el paso 2, cambiando `python` por `python3`.
 
 ---
 

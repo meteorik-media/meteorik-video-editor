@@ -21,7 +21,7 @@ import re
 import tempfile
 from pathlib import Path
 
-from comun import a_segundos, cargar_config, error, ffmpeg, indice, ruta_canal
+from comun import a_segundos, buscar_archivo, cargar_config, error, ffmpeg, indice, ruta_canal
 
 DUCK_DB = 6  # cuánto baja la música extra cuando hay voz (sidechain)
 
@@ -43,14 +43,11 @@ def parse_entrada(txt: str):
     return i.strip(), s
 
 
-def buscar_archivo(base: Path, sub: str, nombre: str) -> Path:
-    p = base / sub / nombre
-    if p.exists():
-        return p
-    hits = list((base / sub).rglob(nombre))
-    if not hits:
+def buscar(base: Path, sub: str, nombre: str) -> Path:
+    p = buscar_archivo(base, sub, nombre)
+    if p is None:
         error(f"no encuentro '{nombre}' en {base / sub}")
-    return hits[0]
+    return p
 
 
 def main():
@@ -85,7 +82,7 @@ def main():
         fila = cat_m[i]
         sub = f"musica/{fila['carpeta']}" if fila.get("carpeta") else "musica"
         ini, fin = a_segundos(fila.get("inicio")) or 0, a_segundos(fila.get("final"))
-        arch = buscar_archivo(d, sub, fila["archivo"])
+        arch = buscar(d, sub, fila["archivo"])
         entradas += ["-i", str(arch)]
         # sin voz la música queda (bajo - DUCK_DB) dB bajo la voz; con voz, el ducking la baja DUCK_DB más
         gan = (voz_lufs - bajo + DUCK_DB) - medir_lufs(arch, ini, fin)
@@ -103,7 +100,7 @@ def main():
         i, t = parse_entrada(txt)
         if i not in cat_s:
             error(f"'{i}' no está en el catálogo de sfx")
-        entradas += ["-i", str(buscar_archivo(d, "sfx", cat_s[i]["archivo"]))]
+        entradas += ["-i", str(buscar(d, "sfx", cat_s[i]["archivo"]))]
         filtros.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.7,"
                        f"adelay=delays={int(t*1000)}:all=1[s{n}]")
         sfx_labels.append(f"[s{n}]")
