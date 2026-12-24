@@ -33,6 +33,7 @@ Lo que **no** incluye: música, b-roll, SFX ni ningún material. Cada quien usa 
 - **Python 3.10+** (en Mac, mira *Setup en Mac* más abajo)
 - **ffmpeg** en el PATH (`ffmpeg -version` debe funcionar).
 - Opcional, para renderizar overlays a vídeo: `pip install playwright && playwright install chromium`
+- Para indexar b-roll con Gemini: **[MeteoriK Media Processor](https://github.com/meteorik-media/meteorik-media-processor)**. Su preset `ai-log` saca un proxy ligero de cada gameplay (360p, 2 fps, sin audio, ~99 % menos peso) que Gemini sí puede leer. Ver *Indexar b-roll* más abajo.
 
 ```bash
 pip install -r requirements.txt
@@ -103,6 +104,26 @@ python scripts/nuevo_proyecto.py micanal "2026-12_mi-tema"
 3. Claude escribe `plan/plan_edicion.md` → lo revisas → OK.
 4. Preview a 540p en `render/` → revisas → OK.
 5. Render final + shorts + bloque de créditos para la descripción.
+
+---
+
+## Indexar b-roll con Gemini
+
+Gemini no puede con horas de gameplay en calidad original, así que primero se hace un proxy con el
+[MeteoriK Media Processor](https://github.com/meteorik-media/meteorik-media-processor):
+
+```bash
+# en la carpeta del Media Processor
+python video/video_processor.py run <carpeta-con-gameplay>/ -o PROXIES/ --preset ai-log
+#   texto pequeño en pantalla → --preset ai-log-480     ·     acción muy rápida → --preset ai-log-fine
+#   vídeos muy largos → añade --chunk 30m (salen .part01, .part02…)
+```
+
+1. Nombra los gameplays sin puntos y con el id del catálogo (`br_0001.mp4`); ese nombre es el que acaba en la columna `archivo`.
+2. Sube los `.ai-log.mp4` a Gemini con la skill `broll-gameplay-indexer` (ver `skills-gemini/`).
+3. Pega la tabla que te devuelve en el catálogo `broll` del canal. El proxy lleva impreso arriba a la izquierda el tiempo del original (también si se troceó), así que los tiempos del catálogo valen para cortar del archivo grande en `broll/`.
+
+Los proxies solo sirven para indexar: no van a `broll/` ni se usan en el montaje.
 
 ---
 

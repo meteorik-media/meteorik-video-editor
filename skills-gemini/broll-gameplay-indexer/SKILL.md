@@ -13,6 +13,10 @@ Analiza grabaciones de gameplay (especialmente proxies ligeros de baja resolucio
 - El usuario pide analizar grabaciones de juegos para alimentar su base de datos de clips en Google Sheets para video essays.
 - El usuario menciona catalogar clips con el formato `archivo | que_se_ve | tipo | inicio | final | duracion | calidad | uso_sugerido`.
 
+## Entrada esperada
+
+Normalmente recibirás proxies `.ai-log.mp4` (360p, 2 fps, sin audio) hechos con el MeteoriK Media Processor; pueden venir troceados (`.part01.mp4`, `.part02.mp4`…). Arriba a la izquierda llevan impreso el tiempo del gameplay original (también en los trozos): usa ese reloj para `inicio` y `final`, no el tiempo de reproducción del proxy. En `archivo` pon el id base sin `.ai-log` ni `.partNN` (ej. `br_0001.ai-log.part02.mp4` → `br_0001`).
+
 ## Flujo de trabajo
 
 1. **Inspeccionar el video:** Carga el video adjunto usando `google:load_video` (pide frames con un muestreo adecuado a la duracion del video para cubrir todo el metraje sin perder cambios de escena).

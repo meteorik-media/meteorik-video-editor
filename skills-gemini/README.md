@@ -9,6 +9,13 @@ Colección de skills personalizadas diseñadas para automatizar la indexación d
 3. **`music-library-indexer`**: Cataloga pistas musicales y soundtracks en lote extrayendo BPM, tonalidad, energía y mood.
 4. **`yt-video-packager-v2`**: Genera títulos de alto CTR, conceptos de miniaturas con prompts para Google Flow (`@REFERENCIA`), descripciones SEO con créditos musicales y tags para videos largos, raw gameplay y YouTube Shorts.
 
+## Antes de indexar b-roll: proxy `ai-log`
+
+`broll-gameplay-indexer` necesita proxies ligeros, no el gameplay original. Hazlos con el preset `ai-log` del
+[MeteoriK Media Processor](https://github.com/meteorik-media/meteorik-media-processor)
+(`python video/video_processor.py run CRUDOS/ -o PROXIES/ --preset ai-log`) y sube a Gemini los `.ai-log.mp4`.
+Pasos completos en el README principal, sección *Indexar b-roll con Gemini*.
+
 ## Cómo usarlas
 
 Cada carpeta contiene su archivo `SKILL.md` con el frontmatter YAML (`name` y `description`) y las instrucciones completas. Solo tienes que pedirle a Gemini que cree una skill nueva pegando el contenido del `SKILL.md` correspondiente (o arrastrando los archivos directamente al chat).
