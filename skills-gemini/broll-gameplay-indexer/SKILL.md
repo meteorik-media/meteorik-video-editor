@@ -45,6 +45,6 @@ Usa exactamente estos encabezados y estructura:
 
 - **Cero celdas vacias:** Repite siempre el nombre del `archivo` en cada fila; nunca dejes la celda en blanco asumiendo que pertenece al archivo de arriba, porque al ordenar o filtrar en Google Sheets se pierde la referencia.
 - **Formato de tiempo estricto (`HH:MM:SS`):** Escribe siempre `inicio`, `final` y `duracion` con dos digitos por unidad (`00:02:15`, `00:00:35`), nunca `MM:SS`, para que Google Sheets los parsee correctamente como duraciones/horas.
-- **Tiempos exactos:** Asegurate de que `inicio` y `final` respeten el timecode real del archivo cargado para que coincida 1:1 con el archivo original de alta calidad.
+- **Tiempos exactos:** `inicio` y `final` tienen que coincidir 1:1 con el archivo original de alta calidad. Si el video trae un reloj impreso (proxies `ai-log`), manda ese reloj; si no, usa el tiempo de reproduccion del archivo cargado.
 - **Lotes multiples:** Si el usuario sube 2 o mas proxies en un mismo mensaje, consolida todos los hallazgos en una sola tabla continua ordenada por archivo y luego por tiempo de entrada.
 - **Idioma:** Redacta siempre las descripciones, tipos y usos sugeridos en espanol claro y conciso.
